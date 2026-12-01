@@ -172,8 +172,9 @@ def dynamic_mve_optimizer(
     act_spec_var = np.sum(specific_risk * np.square(optimal_h))
     realized_active_risk = float(np.sqrt(max(0.0, act_fac_var + act_spec_var)))
 
-    if te_constraint.dual_value is not None:
-        calibrated_gamma = float(2.0 * te_constraint.dual_value)
+    dual = np.asarray(te_constraint.dual_value) if te_constraint.dual_value is not None else np.array([])
+    if dual.size == 1 and np.isfinite(dual.item()):
+        calibrated_gamma = float(2.0 * dual.item())
     else:
         calibrated_gamma = 0.0
 
